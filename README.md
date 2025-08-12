@@ -1,0 +1,1 @@
+This is the QA project for my master's thesis easier navigation. 
