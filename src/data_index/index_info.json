@@ -1,0 +1,8 @@
+{
+  "source_file": "E:\\job\\project\\Thesis QA Rag\\docs\\Afshar_MASc_S2025.pdf",
+  "num_chunks": 112,
+  "embedding_model": "text-embedding-3-small",
+  "similarity": "cosine via inner product on L2 normalized vectors",
+  "index_file": "data_index\\thesis_index.faiss",
+  "meta_file": "data_index\\thesis_chunks.jsonl"
+}
