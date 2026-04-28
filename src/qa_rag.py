@@ -63,9 +63,16 @@ def make_context(chunk_ids: List[int], chunks: List[str], max_chars: int) -> str
 
 def ask_gpt(client: OpenAI, model: str, question: str, context: str) -> str:
     prompt = (
-        "You are answering questions strictly based on the provided context. "
-        "If the answer isn't clearly supported, say you don't know.\n\n"
-        f"Question: {question}\n\nContext:\n{context}\n\nAnswer concisely and cite chunk ids like [Chunk 12] when relevant."
+        "Answer strictly from the context below. "
+        "If the answer isn't clearly supported, say you don't know in one sentence.\n\n"
+        "Write exactly one short paragraph: synthesize across the whole context; "
+        "do not use bullet lists, numbered lists, or multiple paragraphs; "
+        "do not walk through the context chunk-by-chunk. "
+        "You may end the paragraph with a brief parenthetical citing chunk ids (e.g. [Chunk 3], [Chunk 7]) only if helpful.\n\n"
+        "Then on a new line by itself, add exactly one line in this form (one brief sentence inside the parentheses, grounded in the same context): "
+        "(Summary of findings: <one brief sentence>)\n\n"
+        f"Question: {question}\n\nContext:\n{context}\n\n"
+        "Answer:"
     )
     res = client.chat.completions.create(
         model=model,
